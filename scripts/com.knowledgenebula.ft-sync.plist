@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Daily FT → Knowledge Nebula sync  (macOS launchd)
+
+  INSTALL (run once in Terminal) — easiest way:
+  ─────────────────────────────────────────────────────────────────
+  bash scripts/install_daily_sync.sh   ← does everything automatically
+
+  Manual install:
+  1.  Copy to LaunchAgents:
+        cp scripts/com.knowledgenebula.ft-sync.plist \
+           ~/Library/LaunchAgents/com.knowledgenebula.ft-sync.plist
+
+  3.  Load it:
+        launchctl load ~/Library/LaunchAgents/com.knowledgenebula.ft-sync.plist
+
+  4.  (Optional) Test immediately:
+        launchctl start com.knowledgenebula.ft-sync
+
+  5.  To stop / uninstall:
+        launchctl unload ~/Library/LaunchAgents/com.knowledgenebula.ft-sync.plist
+  ─────────────────────────────────────────────────────────────────
+-->
+<plist version="1.0">
+<dict>
+
+  <key>Label</key>
+  <string>com.knowledgenebula.ft-sync</string>
+
+  <!-- ── What to run ─────────────────────────────────────────── -->
+  <!-- install_daily_sync.sh fills in the real path automatically -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>REPLACE_WITH_FULL_PATH/knowledge-nebula/scripts/daily_sync.sh</string>
+  </array>
+
+  <!-- ── Schedule: every day at 07:00 local time ────────────── -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <!-- ── Environment ────────────────────────────────────────── -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>NEBULA_API_URL</key>
+    <string>http://localhost:8000</string>
+    <key>FT_MAX_ARTICLES</key>
+    <string>30</string>
+    <!-- Add ANTHROPIC_API_KEY here if needed -->
+  </dict>
+
+  <!-- ── Logs (optional but handy) ──────────────────────────── -->
+  <key>StandardOutPath</key>
+  <string>/tmp/ft-nebula-sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/ft-nebula-sync.err</string>
+
+  <!-- Run even if it was missed (e.g. laptop was asleep) -->
+  <key>RunAtLoad</key>
+  <false/>
+
+</dict>
+</plist>

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+.next/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Supabase local
+supabase/.temp/
+supabase/functions/.cache/
+
+# Python / FT sync scripts
+__pycache__/
+*.py[cod]
+.venv/
+scripts/ft_session.json
+scripts/ft_seen_articles.json
+scripts/ft_sync.log
+scripts/rss_seen_articles.json
+scripts/rss_sync.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
